@@ -291,7 +291,7 @@ class SplineOnSphere(AbstractBasis):
 
     Args:
         m : An integer in [-1, 4]. Setting `m=-1` uses
-            [`DuchonSpline(m=2,s=1/2)`](`pymgcv.basis_functions.DuchonSpline`). Setting
+            [`DuchonSpline(m=2,s=1/2)`][pymgcv.basis_functions.DuchonSpline]. Setting
             `m=0` signals to use the 2nd order spline on the sphere, computed by
             Wendelberger’s (1981) method. For m>0, (m+2)/2 is the penalty order, with
             m=2 equivalent to the usual second derivative penalty.
