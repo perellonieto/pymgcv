@@ -23,9 +23,17 @@ requires = ["hatchling"]
 [tool.pytest.ini_options]
 addopts = "--markdown-docs"
 
+[tool.coverage.run]
+source = ["pymgcv"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
 [project.optional-dependencies]
 dev = [
     "pytest",
+    "pytest-cov",
     "ruff",
     "ipykernel",
     "mkdocs",
@@ -87,3 +95,7 @@ env = { "PYTHONWARNINGS" = "ignore" }
 # Builds the docs and serves them at http://localhost:8000: pixi run docs [port]
 cmd = "mkdocs build && python -m http.server --directory site {{ port }}"
 args = [{ arg = "port", default = "8000" }]
+
+[tool.pixi.feature.dev.tasks.coverage]
+# Runs the tests with a coverage report: pixi run coverage
+cmd = "pytest --cov"
