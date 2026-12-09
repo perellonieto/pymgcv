@@ -82,3 +82,8 @@ dev = ["dev"]
 # Ensures all notebooks up to date: pixi run notebooks
 cmd = ["$PIXI_PROJECT_ROOT/docs/scripts/notebooks.sh"]
 env = { "PYTHONWARNINGS" = "ignore" }
+
+[tool.pixi.feature.dev.tasks.docs]
+# Builds the docs and serves them at http://localhost:8000: pixi run docs [port]
+cmd = "mkdocs build && python -m http.server --directory site {{ port }}"
+args = [{ arg = "port", default = "8000" }]
